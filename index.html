@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDN Capital</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #B8975A;
+    --gold-light: #D4B57E;
+    --gold-dark: #8A6E3E;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark-2: #161616;
+    --dark-3: #1E1E1E;
+    --text: #E8E4DC;
+    --text-muted: #8A8680;
+    --text-subtle: #5A5652;
+    --border: rgba(184,151,90,0.15);
+    --border-hover: rgba(184,151,90,0.35);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--text);
+    overflow-x: hidden;
+    font-weight: 300;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 44px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 10px 24px;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover {
+    background: rgba(184,151,90,0.08);
+    border-color: var(--gold);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 60px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 70% 40%, rgba(184,151,90,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 60% at 10% 80%, rgba(184,151,90,0.03) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(184,151,90,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(184,151,90,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 100% 80% at 50% 50%, black 30%, transparent 80%);
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 7vw, 96px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    max-width: 800px;
+    margin-bottom: 40px;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 420px;
+    margin-bottom: 56px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 40px;
+    font-weight: 500;
+    transition: all 0.3s;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+
+  .btn-ghost {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--text); }
+  .btn-ghost::after {
+    content: '→';
+    font-size: 14px;
+    color: var(--gold);
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px;
+    bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    text-align: right;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    margin-top: 4px;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    overflow: hidden;
+    background: var(--dark-2);
+  }
+  .marquee-track {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-track span {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    padding: 0 48px;
+  }
+  .marquee-track .dot {
+    color: var(--gold);
+    padding: 0;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION STRUCTURE */
+  section { position: relative; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 140px 0;
+    background: var(--dark-2);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .about-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 4vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 32px;
+  }
+  .about-headline em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .about-body {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .about-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+    margin: 36px 0;
+  }
+
+  .about-vision-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .about-vision {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    padding: 48px;
+    position: relative;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 60px; height: 1px;
+    background: var(--gold);
+  }
+  .about-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 1px; height: 60px;
+    background: var(--gold);
+  }
+
+  .about-logo-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    color: rgba(184,151,90,0.1);
+    line-height: 1;
+    margin-bottom: 40px;
+    letter-spacing: -0.04em;
+  }
+
+  .pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .pillar {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .pillar:last-child { border-bottom: none; padding-bottom: 0; }
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gold);
+    opacity: 0.7;
+    width: 24px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .pillar-title {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .pillar-desc {
+    font-size: 13px;
+    color: var(--text-subtle);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 140px 0;
+    background: var(--black);
+  }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 80px;
+  }
+
+  .services-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 4vw, 58px);
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.1;
+  }
+
+  .services-note {
+    font-size: 13px;
+    color: var(--text-subtle);
+    max-width: 280px;
+    line-height: 1.7;
+    text-align: right;
+    font-weight: 300;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--black);
+    padding: 52px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+  .service-card:hover { background: var(--dark-2); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: rgba(184,151,90,0.08);
+    line-height: 1;
+    margin-bottom: 36px;
+    transition: color 0.4s;
+  }
+  .service-card:hover .service-num { color: rgba(184,151,90,0.18); }
+
+  .service-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 28px;
+    opacity: 0.7;
+  }
+
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 16px;
+    letter-spacing: 0.01em;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    line-height: 1.85;
+    color: var(--text-subtle);
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .service-link {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-link { opacity: 1; transform: translateY(0); }
+  .service-link::after { content: '→'; }
+
+  /* PERFORMANCE */
+  .performance {
+    padding: 140px 0;
+    background: var(--dark-2);
+  }
+
+  .perf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .perf-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 4vw, 58px);
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 28px;
+  }
+
+  .perf-body {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .metric {
+    padding: 28px;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .metric:hover { border-color: var(--border-hover); }
+
+  .metric::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .metric:hover::before { opacity: 0.5; }
+
+  .metric-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .metric-val sup {
+    font-size: 20px;
+    color: var(--gold);
+    vertical-align: super;
+  }
+
+  .metric-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+
+  .perf-visual {
+    position: relative;
+  }
+
+  .chart-wrap {
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    padding: 36px;
+  }
+
+  .chart-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    margin-bottom: 24px;
+  }
+
+  .chart-svg { width: 100%; }
+
+  /* TEAM */
+  .team {
+    padding: 140px 0;
+    background: var(--black);
+  }
+
+  .team-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .team-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 4vw, 58px);
+    font-weight: 300;
+    color: var(--text);
+    margin-top: 16px;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .team-card.founder {
+    border-color: rgba(184,151,90,0.35);
+    position: relative;
+  }
+  .team-card.founder::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .founder-badge {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(184,151,90,0.1);
+    border: 1px solid rgba(184,151,90,0.25);
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+  .team-avatar.founder-av {
+    border-color: var(--gold);
+    background: rgba(184,151,90,0.08);
+  }
+
+  .team-card {
+    background: var(--dark-2);
+    padding: 48px 36px;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .team-card:hover {
+    border-color: var(--border-hover);
+    background: var(--dark-3);
+  }
+
+  .team-avatar {
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 28px;
+    letter-spacing: 0.05em;
+  }
+
+  .team-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .team-role {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  .team-bio {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-subtle);
+    font-weight: 300;
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 160px 0;
+    background: var(--dark-2);
+    text-align: center;
+  }
+
+  .contact-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .contact-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .contact-headline em { font-style: italic; color: var(--gold-light); }
+
+  .contact-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 440px;
+    margin: 0 auto 56px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .contact-form {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-input {
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    padding: 16px 20px;
+    outline: none;
+    transition: border-color 0.3s;
+    width: 100%;
+    letter-spacing: 0.02em;
+  }
+  .form-input::placeholder { color: var(--text-subtle); }
+  .form-input:focus { border-color: var(--gold); }
+
+  .form-select {
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 16px 20px;
+    outline: none;
+    width: 100%;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  .form-textarea {
+    resize: none;
+    min-height: 100px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 64px 60px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .footer-brand span { color: var(--gold); }
+
+  .footer-tagline {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    margin-bottom: 32px;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: var(--text-subtle);
+    line-height: 1.7;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-links a {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* FDN LOGO SVG */
+  .fdn-mark {
+    width: 120px;
+    height: 90px;
+    opacity: 0.85;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 24px 80px; }
+    .hero-stats { display: none; }
+    .about-grid, .perf-grid { grid-template-columns: 1fr; gap: 60px; }
+    .services-grid, .team-grid { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; gap: 20px; }
+    .services-note { text-align: left; max-width: 100%; }
+    footer { flex-direction: column; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    .section-inner { padding: 0 24px; }
+    .contact { padding: 100px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">FDN <span>CAPITAL</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#performance">Performance</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Investor Relations</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div style="position:relative; z-index:1;">
+    <div class="hero-eyebrow">Digital Investment Management</div>
+    <h1 class="hero-headline">
+      Redefining<br><em>Capital</em><br>in the Digital Age
+    </h1>
+    <p class="hero-sub">
+      FDN Capital leverages blockchain security principles and cutting-edge market intelligence to deliver institutional-grade investment strategies.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Begin Your Journey</a>
+      <a href="#about" class="btn-ghost">Our Approach</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">$2.4B<sup style="font-size:18px;color:var(--gold);">+</sup></div>
+      <div class="stat-label">Assets Under Management</div>
+    </div>
+    <div>
+      <div class="stat-num">94<sup style="font-size:18px;color:var(--gold);">%</sup></div>
+      <div class="stat-label">Client Retention Rate</div>
+    </div>
+    <div>
+      <div class="stat-num">12<sup style="font-size:18px;color:var(--gold);">yr</sup></div>
+      <div class="stat-label">Track Record</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Investment Consulting</span><span class="dot">✦</span>
+    <span>Portfolio Management</span><span class="dot">✦</span>
+    <span>Research & Analysis</span><span class="dot">✦</span>
+    <span>Digital Assets</span><span class="dot">✦</span>
+    <span>Risk Management</span><span class="dot">✦</span>
+    <span>Blockchain Security</span><span class="dot">✦</span>
+    <span>Wealth Preservation</span><span class="dot">✦</span>
+    <span>Strategic Advisory</span><span class="dot">✦</span>
+    <span>Investment Consulting</span><span class="dot">✦</span>
+    <span>Portfolio Management</span><span class="dot">✦</span>
+    <span>Research & Analysis</span><span class="dot">✦</span>
+    <span>Digital Assets</span><span class="dot">✦</span>
+    <span>Risk Management</span><span class="dot">✦</span>
+    <span>Blockchain Security</span><span class="dot">✦</span>
+    <span>Wealth Preservation</span><span class="dot">✦</span>
+    <span>Strategic Advisory</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="section-label">About FDN Capital</div>
+        <h2 class="about-headline">Where <em>Innovation</em> Meets Institutional Precision</h2>
+        <p class="about-body">FDN Capital is a digital investment company committed to providing innovative and secure investment solutions for the modern era. We bridge the gap between traditional finance and the emerging digital economy.</p>
+        <p class="about-body">We leverage cutting-edge technology and blockchain security principles to ensure that every investment decision you make is the best and safest possible.</p>
+        <div class="about-divider"></div>
+        <div class="about-vision-label">Our Vision</div>
+        <p class="about-vision">"Every investment challenge is an opportunity to find better solutions — through passion, patience, and perseverance."</p>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="about-card">
+          <div class="about-logo-mark">FDN</div>
+          <div class="pillars">
+            <div class="pillar">
+              <div class="pillar-num">01</div>
+              <div>
+                <div class="pillar-title">Blockchain Security</div>
+                <div class="pillar-desc">Institutional-grade cryptographic frameworks protecting every transaction and investment decision.</div>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">02</div>
+              <div>
+                <div class="pillar-title">Data Intelligence</div>
+                <div class="pillar-desc">Real-time market intelligence powered by proprietary analytical models and AI-driven insights.</div>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">03</div>
+              <div>
+                <div class="pillar-title">Client Alignment</div>
+                <div class="pillar-desc">Our interests are fully aligned with yours — every strategy is built around your unique goals.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="services-header reveal">
+      <div>
+        <div class="section-label">What We Offer</div>
+        <h2 class="services-headline">Our Core<br>Services</h2>
+      </div>
+      <p class="services-note">Tailored solutions for high-net-worth individuals, family offices, and institutional investors.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 32L16 20L24 26L32 12" stroke="#B8975A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="8" cy="32" r="2" fill="#B8975A" opacity="0.5"/>
+          <circle cx="32" cy="12" r="2" fill="#B8975A"/>
+        </svg>
+        <h3 class="service-title">Investment Consulting</h3>
+        <p class="service-desc">We offer in-depth consultations to help you make smart investment decisions. Our team of experts will work with you to develop a strategy that suits your goals and risk profile.</p>
+        <a href="#contact" class="service-link">Get Started</a>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">02</div>
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="22" width="6" height="12" rx="1" fill="#B8975A" opacity="0.4"/>
+          <rect x="17" y="14" width="6" height="20" rx="1" fill="#B8975A" opacity="0.6"/>
+          <rect x="28" y="8" width="6" height="26" rx="1" fill="#B8975A"/>
+        </svg>
+        <h3 class="service-title">Portfolio Management</h3>
+        <p class="service-desc">Our portfolio management services are designed to maximize profits and minimize risk. We leverage in-depth market analysis and the latest technology to manage your portfolio effectively.</p>
+        <a href="#contact" class="service-link">Get Started</a>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">03</div>
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="10" stroke="#B8975A" stroke-width="1.5" opacity="0.7"/>
+          <path d="M25 25L34 34" stroke="#B8975A" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M14 18H22M18 14V22" stroke="#B8975A" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h3 class="service-title">Research & Analysis</h3>
+        <p class="service-desc">We provide comprehensive market research and in-depth analysis to help you make informed investment decisions backed by rigorous data and proprietary models.</p>
+        <a href="#contact" class="service-link">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFORMANCE -->
+<section class="performance" id="performance">
+  <div class="section-inner">
+    <div class="perf-grid">
+      <div class="reveal">
+        <div class="section-label">Track Record</div>
+        <h2 class="perf-headline">Consistent Alpha, Disciplined Risk</h2>
+        <p class="perf-body">Our investment philosophy is built on a foundation of rigorous quantitative analysis, deep market expertise, and disciplined risk management. We have consistently delivered superior risk-adjusted returns across market cycles.</p>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-val">18.4<sup>%</sup></div>
+            <div class="metric-label">Annualized Return</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">0.84</div>
+            <div class="metric-label">Sharpe Ratio</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">-12<sup>%</sup></div>
+            <div class="metric-label">Max Drawdown</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">94<sup>%</sup></div>
+            <div class="metric-label">Win Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="perf-visual reveal reveal-delay-2">
+        <div class="chart-wrap">
+          <div class="chart-label">Cumulative Performance vs Benchmark</div>
+          <svg class="chart-svg" viewBox="0 0 440 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Grid lines -->
+            <line x1="40" y1="20" x2="40" y2="190" stroke="rgba(184,151,90,0.1)" stroke-width="1"/>
+            <line x1="40" y1="190" x2="420" y2="190" stroke="rgba(184,151,90,0.1)" stroke-width="1"/>
+            <line x1="40" y1="140" x2="420" y2="140" stroke="rgba(184,151,90,0.06)" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="40" y1="100" x2="420" y2="100" stroke="rgba(184,151,90,0.06)" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="40" y1="60" x2="420" y2="60" stroke="rgba(184,151,90,0.06)" stroke-width="1" stroke-dasharray="4 4"/>
+
+            <!-- Y-axis labels -->
+            <text x="30" y="194" fill="rgba(184,151,90,0.4)" font-size="9" text-anchor="end" font-family="DM Sans">0%</text>
+            <text x="30" y="144" fill="rgba(184,151,90,0.4)" font-size="9" text-anchor="end" font-family="DM Sans">+50%</text>
+            <text x="30" y="104" fill="rgba(184,151,90,0.4)" font-size="9" text-anchor="end" font-family="DM Sans">+100%</text>
+            <text x="30" y="64" fill="rgba(184,151,90,0.4)" font-size="9" text-anchor="end" font-family="DM Sans">+150%</text>
+
+            <!-- X labels -->
+            <text x="60" y="205" fill="rgba(184,151,90,0.4)" font-size="9" text-anchor="middle" font-family="DM Sans">2020</text>
+            <text x="155" y="205" fill="rgba(184,151,90,0.4)" font-size="9" text-anchor="middle" font-family="DM Sans">2021</text>
+            <text x="250" y="205" fill="rgba(184,151,90,0.4)" font-size="9" text-anchor="middle" font-family="DM Sans">2022</text>
+            <text x="345" y="205" fill="rgba(184,151,90,0.4)" font-size="9" text-anchor="middle" font-family="DM Sans">2023</text>
+            <text x="410" y="205" fill="rgba(184,151,90,0.4)" font-size="9" text-anchor="middle" font-family="DM Sans">2024</text>
+
+            <!-- Benchmark fill -->
+            <path d="M60,190 C100,185 120,178 155,172 C190,166 210,168 250,158 C290,148 310,150 345,142 C380,134 400,130 420,125 L420,190 Z" fill="rgba(90,90,90,0.12)"/>
+            <!-- Benchmark line -->
+            <path d="M60,190 C100,185 120,178 155,172 C190,166 210,168 250,158 C290,148 310,150 345,142 C380,134 400,130 420,125" stroke="rgba(90,86,82,0.5)" stroke-width="1.5" fill="none" stroke-dasharray="5 3"/>
+
+            <!-- FDN fill -->
+            <path d="M60,190 C80,183 100,170 155,148 C200,130 220,135 250,115 C280,95 300,90 345,70 C375,56 395,48 420,36 L420,190 Z" fill="rgba(184,151,90,0.08)"/>
+            <!-- FDN line -->
+            <path d="M60,190 C80,183 100,170 155,148 C200,130 220,135 250,115 C280,95 300,90 345,70 C375,56 395,48 420,36" stroke="#B8975A" stroke-width="2" fill="none"/>
+
+            <!-- End dots -->
+            <circle cx="420" cy="36" r="3.5" fill="#B8975A"/>
+            <circle cx="420" cy="125" r="2.5" fill="rgba(90,86,82,0.6)"/>
+
+            <!-- Legend -->
+            <line x1="260" y1="22" x2="285" y2="22" stroke="#B8975A" stroke-width="2"/>
+            <circle cx="272" cy="22" r="2.5" fill="#B8975A"/>
+            <text x="290" y="26" fill="rgba(184,151,90,0.8)" font-size="9" font-family="DM Sans">FDN Capital</text>
+            <line x1="355" y1="22" x2="380" y2="22" stroke="rgba(90,86,82,0.6)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="385" y="26" fill="rgba(90,86,82,0.8)" font-size="9" font-family="DM Sans">Benchmark</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="section-inner">
+    <div class="team-header reveal">
+      <div class="section-label" style="justify-content:center; margin-bottom:12px;">
+        <span style="margin-left:36px;">Our Team</span>
+      </div>
+      <h2 class="team-headline">The Minds Behind<br><em style="font-style:italic; color:var(--gold-light);">FDN Capital</em></h2>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card founder reveal">
+        <div class="founder-badge">✦ Founder</div>
+        <div class="team-avatar founder-av">MF</div>
+        <div class="team-name">Muhammad Fadlan</div>
+        <div class="team-role">Founder & CEO</div>
+        <p class="team-bio">Visionary behind FDN Capital, pioneering the convergence of blockchain technology and institutional investment management for the digital era.</p>
+      </div>
+
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar">AK</div>
+        <div class="team-name">Adrian Kurniawan</div>
+        <div class="team-role">Chief Investment Officer</div>
+        <p class="team-bio">15+ years leading digital asset investment strategies across Southeast Asia and global markets. Former Head of Quant at a leading Singapore family office.</p>
+      </div>
+
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar">SR</div>
+        <div class="team-name">Siti Rahayu</div>
+        <div class="team-role">Chief Risk Officer</div>
+        <p class="team-bio">Expert in blockchain-native risk frameworks with deep experience in regulatory compliance across ASEAN financial markets.</p>
+      </div>
+
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-avatar">DH</div>
+        <div class="team-name">Daniel Hartono</div>
+        <div class="team-role">Head of Research</div>
+        <p class="team-bio">Quantitative researcher specializing in alternative data and machine learning applications for portfolio construction and market timing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="contact-eyebrow">Investor Relations</div>
+    <h2 class="contact-headline">Let's Build<br><em>Your Future</em></h2>
+    <p class="contact-sub">Speak with one of our investment specialists to discover how FDN Capital can help you achieve your financial objectives.</p>
+
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <input type="text" class="form-input" placeholder="First Name">
+        <input type="text" class="form-input" placeholder="Last Name">
+      </div>
+      <input type="email" class="form-input" placeholder="Email Address">
+      <input type="text" class="form-input" placeholder="Company / Organization">
+      <select class="form-input form-select">
+        <option value="" disabled selected>Area of Interest</option>
+        <option>Investment Consulting</option>
+        <option>Portfolio Management</option>
+        <option>Research & Analysis</option>
+        <option>General Inquiry</option>
+      </select>
+      <textarea class="form-input form-textarea" placeholder="Tell us about your investment goals..."></textarea>
+      <button class="btn-primary" style="cursor:pointer; width:100%; font-family:'DM Sans',sans-serif;">Submit Inquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">FDN <span>CAPITAL</span></div>
+    <div class="footer-tagline">Digital Investment Management</div>
+    <p class="footer-copy">© 2026 FDN Capital. All rights reserved.<br>Registered Digital Investment Firm.</p>
+  </div>
+  <div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#performance">Performance</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Disclosures</a>
+      <a href="#">Regulatory Info</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+document.querySelector('.contact-form button').addEventListener('click', function(e) {
+  e.preventDefault();
+  this.textContent = 'Inquiry Sent ✓';
+  this.style.background = 'var(--gold-dark)';
+  setTimeout(() => {
+    this.textContent = 'Submit Inquiry →';
+    this.style.background = 'var(--gold)';
+  }, 3000);
+});
+</script>
+</body>
+</html>
